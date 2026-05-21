@@ -1,5 +1,3 @@
-// Fruit Catalog Project
-
 const fruits = [
   { name: "Apple", color: "Red", calories: 52, pricePerKg: 3.5, origin: "USA" },
   {
@@ -46,37 +44,63 @@ const fruits = [
   },
 ];
 
-// Create a container to hold all fruit cards
+// Create a container to hold all the fruit cards.
 const container = document.createElement("div");
 container.classList.add("fruit-catalog");
-document.body.appendChild(container);
+document.body.append(container);
 
-// Loop through the fruits array and create cards for each fruit object
+// Create a for of loop to loop over the fruits array and create one card per loop.
 for (let fruit of fruits) {
-  const card = document.createElement("div");
+  // Create the card
+  const card = document.createElement("article");
   card.classList.add("fruit-card");
+  // Create h2, img, 3x paragraph for info, calories, price
+  // add textContent / attributes to our newly created elements
 
+  // h2
   const title = document.createElement("h2");
   title.textContent = fruit.name;
   title.classList.add("fruit-name");
 
+  // img
   const image = document.createElement("img");
-  image.src = `images/${fruit.name.toLowerCase()}.jpg`;
-  image.alt = fruit.name;
+  image.src = `/images/${fruit.name}.jpg`;
+  image.alt = `${fruit.name}`;
   image.classList.add("fruit-image");
 
+  //info p
   const info = document.createElement("p");
   info.textContent = `Color: ${fruit.color}, Origin: ${fruit.origin}`;
   info.classList.add("fruit-info");
 
+  //calories p
   const nutrition = document.createElement("p");
-  nutrition.textContent = `Calories: ${fruit.calories} per 100g`;
+  nutrition.textContent = `Calories ${fruit.calories} per 100g`;
   nutrition.classList.add("fruit-nutrition");
 
+  //price p
   const price = document.createElement("p");
-  price.textContent = `Price: ${fruit.pricePerKg} kr/kg`;
+  price.textContent = `Price ${fruit.pricePerKg} per kg`;
   price.classList.add("fruit-price");
 
+  // append card contents to the card
   card.append(title, image, info, nutrition, price);
+  // append the card to container div
+
+  // randomly decide if a fruit is on sale 50/50 ✅
+  const sale = Math.random() > 0.5;
+  console.log(sale);
+
+  // if the fruit is on sale change styling on the price paragraph to be grey with a strikethrough
+  // if the fruit is on sale, create a new sale p with 50% off the price. give our new p a class for styling
+
+  if (sale) {
+    price.classList.add("strikethrough");
+    saleParagraph = document.createElement("p");
+    saleParagraph.textContent = `Sale price: ${fruit.pricePerKg / 2}`;
+    saleParagraph.classList.add("sale");
+    card.append(saleParagraph);
+  }
+
   container.append(card);
 }

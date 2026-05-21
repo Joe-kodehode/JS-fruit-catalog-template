@@ -29,7 +29,9 @@ h1 {
   border-radius: 10px;
   background-color: #fff;
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-  transition: transform 0.2s, box-shadow 0.2s;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
 }
 
 .fruit-card:hover {
@@ -56,4 +58,16 @@ h1 {
   font-size: 14px;
   margin: 6px 0;
   color: #555;
+}
+
+.strikethrough {
+  color: grey;
+  text-decoration: line-through;
+}
+
+.sale {
+  color: white;
+  background-color: red;
+  border-radius: 8px;
+  padding: 5px 10px;
 }
